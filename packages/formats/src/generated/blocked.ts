@@ -1,0 +1,1 @@
+export const blockedKeys: readonly string[] = ["password","previous_password","role","permalink","login_id","email","mobile_email","other_email","receive_email","receive_mobile_email","receive_other_email","gender","display_gender","birth_date","nationality","timezone","language","custom_items","dataset"]

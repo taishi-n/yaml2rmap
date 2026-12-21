@@ -1,0 +1,237 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+  color: #172f3b;
+  background: #f4f7f7;
+  font-size: 15px;
+  line-height: 1.65;
+  --navy: #122f3a;
+  --muted: #536b74;
+  --teal: #086856;
+  --border: #d7e1e3;
+  --pale: #e2f4ed;
+  --shadow: 0 2px 5px #152e3b05;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+h1 {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+h3 {
+  font-size: 1.03rem;
+  margin-top: 1.25rem;
+}
+p {
+  color: var(--muted);
+  margin: 0.6rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+small,
+.muted {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+strong,
+b,
+h1,
+h2,
+h3 {
+  font-weight: 650;
+}
+svg {
+  flex: none;
+}
+button,
+input,
+select,
+textarea,
+.button {
+  font: inherit;
+  max-width: 100%;
+  color: inherit;
+  min-width: 0;
+}
+button,
+.button {
+  background: white;
+  border: 1px solid #bfcfd2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 7px;
+  padding: 0.5rem 1rem;
+  line-height: 1.45;
+  min-height: 39px;
+  font-weight: 550;
+  font-size: 0.93rem;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+button:hover:not(:disabled),
+.button:hover {
+  background: #eef6f4;
+  border-color: #6f9d98;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible,
+.fileChoice:focus-within {
+  outline: 3px solid #318ccb;
+  outline-offset: 3px;
+}
+button.large {
+  min-height: 48px;
+  padding: 0.75rem 1.65rem;
+  font-size: 1rem;
+}
+button.primary {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+button.primary:hover:not(:disabled) {
+  background: #055548;
+  border-color: #055548;
+}
+button.link {
+  background: none;
+  border: 0;
+  color: var(--teal);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  min-height: 32px;
+  text-align: left;
+}
+button.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+input:not([type='checkbox']),
+textarea,
+select {
+  display: block;
+  font-weight: 400;
+  font-size: 1rem;
+  border: 1px solid #bdcdd1;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0.52rem 0.7rem;
+  width: 100%;
+  line-height: 1.55;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input[type='checkbox'] {
+  accent-color: var(--teal);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+}
+label:not(.button) {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 550;
+  margin: 0.85rem 0;
+}
+label:not(.inline) > :is(input, textarea, select) {
+  margin-top: 0.32rem;
+}
+label.inline,
+.inline,
+.spread {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.inline > input:not([type='checkbox']),
+.inline > select {
+  width: auto;
+  flex: 1;
+  min-width: min(140px, 100%);
+}
+.spread {
+  justify-content: space-between;
+}
+.spread > * {
+  min-width: 0;
+}
+textarea {
+  resize: vertical;
+}
+.fileChoice {
+  position: relative;
+  overflow: hidden;
+}
+.fileChoice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  left: 0;
+}
+details {
+  padding: 0.78rem 0;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  margin-top: 0.65rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: #255762;
+}
+pre,
+code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.88rem;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f5f5;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 0.85rem;
+}
+[hidden] {
+  display: none !important;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

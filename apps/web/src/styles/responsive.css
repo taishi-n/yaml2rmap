@@ -1,0 +1,173 @@
+@media (max-width: 960px) {
+  .local,
+  .brandSub {
+    display: none;
+  }
+  .startGrid {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .sampleCard,
+  .uploadCard {
+    padding: 1.2rem;
+  }
+  .twoCols {
+    grid-template-columns: 100%;
+  }
+  .editorGrid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .fields,
+  .padded,
+  .panelHead,
+  .editBar {
+    padding: 1.1rem;
+  }
+  .fieldHint {
+    margin-inline: 1.1rem;
+  }
+  .field,
+  .subfield {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fieldKey {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .subLabel {
+    padding-top: 0;
+  }
+}
+@media (max-height: 510px) {
+  .listPanel {
+    position: static;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    font-size: 14px;
+  }
+  .top {
+    gap: 0.45rem;
+    min-height: 61px;
+  }
+  .brand {
+    font-size: 1.18rem;
+    gap: 0.35rem;
+  }
+  .brand svg {
+    width: 24px;
+  }
+  .headButton,
+  .saveButton {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.9rem;
+  }
+  .headButton svg {
+    display: none;
+  }
+  .start {
+    margin-top: 2rem;
+  }
+  .startGrid,
+  .editorGrid,
+  .steps {
+    grid-template-columns: 100%;
+  }
+  .steps {
+    gap: 1.5rem;
+  }
+  .sampleCard .art {
+    height: 100px;
+  }
+  .drop {
+    padding: 1rem;
+  }
+  .listPanel {
+    position: static;
+  }
+  .recordList {
+    max-height: 190px;
+  }
+  .listHead {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .listHead .spread {
+    grid-column: 1/-1;
+  }
+  .listHead label.search,
+  .listHead .search input {
+    margin: 0;
+  }
+  .listHead input,
+  .listHead select {
+    font-size: 0.95rem;
+  }
+  .recordList button {
+    padding: 0.8rem 1.25rem;
+  }
+  .compareHeading {
+    display: none;
+  }
+  .compareRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    padding: 1rem 0;
+  }
+  .compareRow > strong,
+  .compareRow > div:last-child {
+    grid-column: 1/-1;
+  }
+  .compareRow small {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics > div {
+    padding: 0.9rem;
+  }
+  .workSelect {
+    padding: 1rem;
+  }
+  .workSelect .inline > select {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .editBar {
+    padding: 0.75rem;
+  }
+  .editBar small {
+    display: none;
+  }
+  .editBar .inline {
+    margin-left: auto;
+  }
+  nav.container {
+    gap: 0;
+  }
+  nav button {
+    height: 48px;
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 400px) {
+  .top {
+    gap: 0.32rem;
+  }
+  .brand {
+    font-size: 1.05rem;
+  }
+  .saveButton svg {
+    display: none;
+  }
+  .headButton,
+  .saveButton {
+    padding: 0.35rem 0.5rem;
+  }
+}

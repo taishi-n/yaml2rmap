@@ -1,0 +1,565 @@
+version: 'rm-yaml/1'
+records:
+  - insert:
+      type: 'researchers'
+      id: 'R000000001'
+    merge:
+      family_name:
+        ja: '見本'
+      given_name:
+        ja: '花子'
+      degrees:
+        - degree:
+            ja: '博士（工学）'
+          degree_date: '2020-03'
+  - insert:
+      type: 'research_interests'
+      id: '10001'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      keyword:
+        ja: '研究キーワードの例'
+  - insert:
+      type: 'research_areas'
+      id: '10002'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      discipline_number: 'A289'
+      item_number: 'A61030'
+  - insert:
+      type: 'research_experience'
+      id: '10003'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      affiliation:
+        ja: '経歴の例'
+  - insert:
+      type: 'education'
+      id: '10004'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      affiliation:
+        ja: '学歴の例'
+  - insert:
+      type: 'committee_memberships'
+      id: '10005'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      committee_name:
+        ja: '委員歴の例'
+  - insert:
+      type: 'awards'
+      id: '10006'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      award_name:
+        ja: '受賞の例'
+  - insert:
+      type: 'published_papers'
+      id: '10007'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      paper_title:
+        en: 'Online source separation'
+      publication_date: '2025-02'
+      authors:
+        en:
+          - name: 'H. Sample'
+          - name: 'A. Example'
+      referee: true
+      identifiers:
+        doi:
+          - '10.0000/example'
+      published_paper_type: 'international_conference_proceedings'
+      publication_name:
+        en: 'Example Conference on Acoustics'
+      starting_page: '14'
+      ending_page: '18'
+  - insert:
+      type: 'misc'
+      id: '10008'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      paper_title:
+        ja: 'MISCの例'
+      publication_date: '2025-02'
+  - insert:
+      type: 'books_etc'
+      id: '10009'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      book_title:
+        ja: '書籍等出版物の例'
+  - insert:
+      type: 'presentations'
+      id: '10010'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      presentation_title:
+        ja: '講演・口頭発表等の例'
+  - insert:
+      type: 'teaching_experience'
+      id: '10011'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      subject_name:
+        ja: '音響信号処理'
+      from_date: '2024-04'
+  - insert:
+      type: 'association_memberships'
+      id: '10012'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      academic_society_name:
+        ja: '所属学協会の例'
+  - insert:
+      type: 'works'
+      id: '10013'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      work_title:
+        ja: 'Works（作品等）の例'
+  - insert:
+      type: 'research_projects'
+      id: '10014'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      research_project_title:
+        ja: '共同研究・競争的資金等の研究課題の例'
+  - insert:
+      type: 'industrial_property_rights'
+      id: '10015'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      industrial_property_right_title:
+        ja: '産業財産権の例'
+      industrial_property_right_type: 'patent_right'
+  - insert:
+      type: 'social_contribution'
+      id: '10016'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      social_contribution_title:
+        ja: '社会貢献活動の例'
+      social_contribution_roles:
+        - 'appearance'
+  - insert:
+      type: 'media_coverage'
+      id: '10017'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      media_coverage_title:
+        ja: 'メディア報道の例'
+  - insert:
+      type: 'academic_contribution'
+      id: '10018'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      academic_contribution_title:
+        ja: '学術貢献活動の例'
+      academic_contribution_roles:
+        - 'planning_etc'
+  - insert:
+      type: 'others'
+      id: '10019'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      other_title:
+        ja: 'その他の例'
+  - insert:
+      type: 'research_data'
+      id: '10020'
+    merge:
+      display: 'closed'
+      major_achievement: false
+      research_data_title:
+        ja: '研究データの例'
+      posted_date: '2026'
+local:
+  grants:
+    demo1:
+      program: 'JSPS KAKENHI'
+      number: 'JP00X00000'
+      project_id: '10014'
+    demo2:
+      program: 'JST CREST'
+      number: 'JPMJXX0000'
+  publications:
+    published_papers/10007:
+      funds:
+        - 'demo1'
+        - 'demo2'
+      citekey: 'Sample2025'
+      status: 'published'
+      acknowledgement: 'This work was supported by JSPS KAKENHI Grant Number JP00X00000.'
+      crossref:
+        version: 1
+        history:
+          - action: 'check'
+            after:
+              doi: '10.0000/example'
+              results:
+                authors:
+                  label: '著者・順序'
+                  left: 'H. Sample / A. Example'
+                  local:
+                    en:
+                      - name: 'H. Sample'
+                      - name: 'A. Example'
+                  remote:
+                    - family: 'Sample'
+                      given: 'H.'
+                    - family: 'Example'
+                      given: 'A.'
+                  right: 'H. Sample / A. Example'
+                  status: '一致'
+                container:
+                  label: '掲載先'
+                  left: 'Example Conference on Acoustics'
+                  local:
+                    en: 'Example Conference on Acoustics'
+                  remote: 'Proceedings of the Example Conference on Acoustics'
+                  right: 'Proceedings of the Example Conference on Acoustics'
+                  status: '要確認'
+                doi:
+                  label: 'DOI'
+                  left: '10.0000/example'
+                  local:
+                    - '10.0000/example'
+                  remote: '10.0000/example'
+                  right: '10.0000/example'
+                  status: '一致'
+                grant:demo1:
+                  label: '助成番号 JSPS KAKENHI'
+                  left: 'JP00X00000'
+                  local:
+                    - 'JSPS KAKENHI'
+                    - 'JP00X00000'
+                  remote:
+                    - 'JP00X00000'
+                    - 'JPMJXX0000'
+                  right: 'JP00X00000 / JPMJXX0000'
+                  status: '一致'
+                grant:demo2:
+                  label: '助成番号 JST CREST'
+                  left: 'JPMJXX0000'
+                  local:
+                    - 'JST CREST'
+                    - 'JPMJXX0000'
+                  remote:
+                    - 'JP00X00000'
+                    - 'JPMJXX0000'
+                  right: 'JP00X00000 / JPMJXX0000'
+                  status: '一致'
+                issue:
+                  label: '号'
+                  left: '—'
+                  local: null
+                  remote: null
+                  right: '—'
+                  status: '照合できず'
+                pages:
+                  label: '頁・記事番号'
+                  left: '14-18'
+                  local:
+                    - '14'
+                    - '18'
+                  remote: '14-18'
+                  right: '14-18'
+                  status: '一致'
+                title:
+                  label: '題名'
+                  left: 'Online source separation'
+                  local:
+                    en: 'Online source separation'
+                  remote: 'Online source separation with microphone arrays'
+                  right: 'Online source separation with microphone arrays'
+                  status: '要確認'
+                volume:
+                  label: '巻'
+                  left: '—'
+                  local: null
+                  remote: null
+                  right: '—'
+                  status: '照合できず'
+                year:
+                  label: '出版年'
+                  left: '2025'
+                  local: '2025'
+                  remote: '2025'
+                  right: '2025'
+                  status: '一致'
+              source: 'demo'
+            at: '2026-12-18T06:35:39.098Z'
+            before: null
+            field: 'results'
+            note: ''
+          - action: 'accept'
+            after:
+              at: '2026-12-18T06:35:39.109Z'
+              doi: '10.0000/example'
+              local:
+                en: 'Online source separation'
+              note: '確認例'
+              remote: 'Online source separation with microphone arrays'
+            at: '2026-12-18T06:35:39.109Z'
+            before: null
+            field: 'title'
+            note: '確認例'
+        reviews:
+          title:
+            at: '2026-12-18T06:35:39.109Z'
+            doi: '10.0000/example'
+            local:
+              en: 'Online source separation'
+            note: '確認例'
+            remote: 'Online source separation with microphone arrays'
+        checks: 1
+        last:
+          at: '2026-12-18T06:35:39.098Z'
+          source: 'demo'
+          doi: '10.0000/example'
+          metadata:
+            DOI: '10.0000/example'
+            title:
+              - 'Online source separation with microphone arrays'
+            container-title:
+              - 'Proceedings of the Example Conference on Acoustics'
+            page: '14-18'
+            issued:
+              date-parts:
+                - - 2025
+            author:
+              - family: 'Sample'
+                given: 'H.'
+              - family: 'Example'
+                given: 'A.'
+            funder:
+              - name: 'JSPS'
+                award:
+                  - 'JP00X00000'
+              - name: 'JST'
+                award:
+                  - 'JPMJXX0000'
+          results:
+            doi:
+              label: 'DOI'
+              left: '10.0000/example'
+              local:
+                - '10.0000/example'
+              remote: '10.0000/example'
+              right: '10.0000/example'
+              status: '一致'
+            title:
+              label: '題名'
+              left: 'Online source separation'
+              local:
+                en: 'Online source separation'
+              remote: 'Online source separation with microphone arrays'
+              right: 'Online source separation with microphone arrays'
+              status: '要確認'
+            authors:
+              label: '著者・順序'
+              left: 'H. Sample / A. Example'
+              local:
+                en:
+                  - name: 'H. Sample'
+                  - name: 'A. Example'
+              remote:
+                - family: 'Sample'
+                  given: 'H.'
+                - family: 'Example'
+                  given: 'A.'
+              right: 'H. Sample / A. Example'
+              status: '一致'
+            year:
+              label: '出版年'
+              left: '2025'
+              local: '2025'
+              remote: '2025'
+              right: '2025'
+              status: '一致'
+            container:
+              label: '掲載先'
+              left: 'Example Conference on Acoustics'
+              local:
+                en: 'Example Conference on Acoustics'
+              remote: 'Proceedings of the Example Conference on Acoustics'
+              right: 'Proceedings of the Example Conference on Acoustics'
+              status: '要確認'
+            volume:
+              label: '巻'
+              left: '—'
+              local: null
+              remote: null
+              right: '—'
+              status: '照合できず'
+            issue:
+              label: '号'
+              left: '—'
+              local: null
+              remote: null
+              right: '—'
+              status: '照合できず'
+            pages:
+              label: '頁・記事番号'
+              left: '14-18'
+              local:
+                - '14'
+                - '18'
+              remote: '14-18'
+              right: '14-18'
+              status: '一致'
+            grant:demo1:
+              label: '助成番号 JSPS KAKENHI'
+              left: 'JP00X00000'
+              local:
+                - 'JSPS KAKENHI'
+                - 'JP00X00000'
+              remote:
+                - 'JP00X00000'
+                - 'JPMJXX0000'
+              right: 'JP00X00000 / JPMJXX0000'
+              status: '一致'
+            grant:demo2:
+              label: '助成番号 JST CREST'
+              left: 'JPMJXX0000'
+              local:
+                - 'JST CREST'
+                - 'JPMJXX0000'
+              remote:
+                - 'JP00X00000'
+                - 'JPMJXX0000'
+              right: 'JP00X00000 / JPMJXX0000'
+              status: '一致'
+        local:
+          authors:
+            en:
+              - name: 'H. Sample'
+              - name: 'A. Example'
+          container:
+            en: 'Example Conference on Acoustics'
+          doi:
+            - '10.0000/example'
+          grant:demo1:
+            - 'JSPS KAKENHI'
+            - 'JP00X00000'
+          grant:demo2:
+            - 'JST CREST'
+            - 'JPMJXX0000'
+          pages:
+            - '14'
+            - '18'
+          title:
+            en: 'Online source separation'
+          year: '2025'
+        current:
+          doi:
+            label: 'DOI'
+            left: '10.0000/example'
+            local:
+              - '10.0000/example'
+            remote: '10.0000/example'
+            right: '10.0000/example'
+            status: '一致'
+          title:
+            label: '題名'
+            left: 'Online source separation'
+            local:
+              en: 'Online source separation'
+            remote: 'Online source separation with microphone arrays'
+            right: 'Online source separation with microphone arrays'
+            status: '要確認'
+          authors:
+            label: '著者・順序'
+            left: 'H. Sample / A. Example'
+            local:
+              en:
+                - name: 'H. Sample'
+                - name: 'A. Example'
+            remote:
+              - family: 'Sample'
+                given: 'H.'
+              - family: 'Example'
+                given: 'A.'
+            right: 'H. Sample / A. Example'
+            status: '一致'
+          year:
+            label: '出版年'
+            left: '2025'
+            local: '2025'
+            remote: '2025'
+            right: '2025'
+            status: '一致'
+          container:
+            label: '掲載先'
+            left: 'Example Conference on Acoustics'
+            local:
+              en: 'Example Conference on Acoustics'
+            remote: 'Proceedings of the Example Conference on Acoustics'
+            right: 'Proceedings of the Example Conference on Acoustics'
+            status: '要確認'
+          volume:
+            label: '巻'
+            left: '—'
+            local: null
+            remote: null
+            right: '—'
+            status: '照合できず'
+          issue:
+            label: '号'
+            left: '—'
+            local: null
+            remote: null
+            right: '—'
+            status: '照合できず'
+          pages:
+            label: '頁・記事番号'
+            left: '14-18'
+            local:
+              - '14'
+              - '18'
+            remote: '14-18'
+            right: '14-18'
+            status: '一致'
+          grant:demo1:
+            label: '助成番号 JSPS KAKENHI'
+            left: 'JP00X00000'
+            local:
+              - 'JSPS KAKENHI'
+              - 'JP00X00000'
+            remote:
+              - 'JP00X00000'
+              - 'JPMJXX0000'
+            right: 'JP00X00000 / JPMJXX0000'
+            status: '一致'
+          grant:demo2:
+            label: '助成番号 JST CREST'
+            left: 'JPMJXX0000'
+            local:
+              - 'JST CREST'
+              - 'JPMJXX0000'
+            remote:
+              - 'JP00X00000'
+              - 'JPMJXX0000'
+            right: 'JP00X00000 / JPMJXX0000'
+            status: '一致'

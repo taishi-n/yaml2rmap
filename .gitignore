@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+artifacts/
+test-results/
+playwright-report/
+coverage/
+*.tgz
+*.log
+/*.yaml
+/*.yml
+/*.jsonl
+/*.bib
+/*.json
+!/package*.json
+!/tsconfig*.json

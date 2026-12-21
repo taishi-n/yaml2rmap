@@ -1,0 +1,64 @@
+.fileError {
+  color: #882f1c;
+  background: #fff1e9;
+  border-left: 3px solid #b94823;
+  padding: 0.65rem 0.9rem;
+  white-space: pre-wrap;
+}
+.compareHeading,
+.compareRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1.15fr;
+  gap: 1.1rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.compareHeading {
+  background: #eff4f5;
+  color: #3d5963;
+}
+.compareRow small {
+  display: none;
+}
+.compareRow input:not([type='checkbox']) {
+  margin-top: 0.6rem;
+}
+.metrics {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+.metrics > div {
+  background: #eff7f5;
+  padding: 1.15rem;
+  border-radius: 8px;
+}
+.metrics b {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--teal);
+}
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(95px, 42%) 1fr 2rem;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.bar {
+  height: 11px;
+  border-radius: 3px;
+  background: #ebf3f1;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #238573;
+}
+.reviewActions {
+  margin-top: 0.75rem;
+}

@@ -1,0 +1,119 @@
+.start {
+  margin: clamp(2rem, 6vh, 5rem) auto 3.2rem;
+  width: min(92%, 1024px);
+}
+.startTitle p {
+  margin-bottom: 1.8rem;
+}
+.startGrid {
+  display: grid;
+  grid-template-columns: 1.72fr 1fr;
+  gap: 1.4rem;
+}
+.uploadCard {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+}
+.drop {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  background: #f9fbfb;
+  border: 1.5px dashed #93b6b0;
+  border-radius: 9px;
+  padding: 1.7rem 1rem;
+  min-height: 265px;
+}
+.drop .uploadIcon {
+  width: 60px;
+  height: 60px;
+  background: #e2f2ee;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+.uploadIcon svg {
+  color: var(--teal);
+  width: 30px;
+  height: 30px;
+}
+.drop.over {
+  background: #e8faf3;
+  border-color: var(--teal);
+}
+.drop p {
+  font-size: 0.94rem;
+  margin: 0.45rem 0 1.45rem;
+}
+.blankLine {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.sampleCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem 2rem;
+  align-items: flex-start;
+  background: #e1f1ec;
+  border-color: #c6e3d9;
+}
+.art {
+  width: 100%;
+  height: 143px;
+  margin-bottom: 1rem;
+}
+.sampleCard p {
+  font-size: 0.95rem;
+  color: #355d5b;
+  margin-bottom: 1.5rem;
+}
+.sampleBtn {
+  margin-top: auto;
+  background: transparent;
+  color: #095f51;
+  border-color: #41897b;
+  justify-content: space-between;
+  width: 100%;
+}
+.intro {
+  margin-top: 2.6rem;
+}
+.intro h2 {
+  font-size: 1.08rem;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  margin-top: 1.3rem;
+}
+.steps > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem 0.7rem;
+  align-content: start;
+}
+.steps svg {
+  color: var(--teal);
+  margin-top: 0.15rem;
+}
+.steps h3 {
+  margin: 0;
+}
+.steps p {
+  grid-column: 2;
+  font-size: 0.92rem;
+  margin: 0;
+  line-height: 1.8;
+}

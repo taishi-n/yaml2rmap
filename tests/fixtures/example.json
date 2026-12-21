@@ -1,0 +1,21 @@
+{"insert": {"type": "researchers", "id": "R000000001"}, "merge": {"family_name": {"ja": "見本"}, "given_name": {"ja": "花子"}, "degrees": [{"degree": {"ja": "博士（工学）"}, "degree_date": "2020-03"}]}}
+{"insert": {"type": "research_interests", "id": "10001"}, "merge": {"display": "closed", "major_achievement": false, "keyword": {"ja": "研究キーワードの例"}}}
+{"insert": {"type": "research_areas", "id": "10002"}, "merge": {"display": "closed", "major_achievement": false, "discipline_number": "A289", "item_number": "A61030"}}
+{"insert": {"type": "research_experience", "id": "10003"}, "merge": {"display": "closed", "major_achievement": false, "affiliation": {"ja": "経歴の例"}}}
+{"insert": {"type": "education", "id": "10004"}, "merge": {"display": "closed", "major_achievement": false, "affiliation": {"ja": "学歴の例"}}}
+{"insert": {"type": "committee_memberships", "id": "10005"}, "merge": {"display": "closed", "major_achievement": false, "committee_name": {"ja": "委員歴の例"}}}
+{"insert": {"type": "awards", "id": "10006"}, "merge": {"display": "closed", "major_achievement": false, "award_name": {"ja": "受賞の例"}}}
+{"insert": {"type": "published_papers", "id": "10007"}, "merge": {"display": "closed", "major_achievement": false, "paper_title": {"en": "Online source separation"}, "publication_date": "2025-02", "authors": {"en": [{"name": "H. Sample"}, {"name": "A. Example"}]}, "referee": true, "identifiers": {"doi": ["10.0000/example"]}, "published_paper_type": "international_conference_proceedings", "publication_name": {"en": "Example Conference on Acoustics"}, "starting_page": "14", "ending_page": "18"}}
+{"insert": {"type": "misc", "id": "10008"}, "merge": {"display": "closed", "major_achievement": false, "paper_title": {"ja": "MISCの例"}, "publication_date": "2025-02"}}
+{"insert": {"type": "books_etc", "id": "10009"}, "merge": {"display": "closed", "major_achievement": false, "book_title": {"ja": "書籍等出版物の例"}}}
+{"insert": {"type": "presentations", "id": "10010"}, "merge": {"display": "closed", "major_achievement": false, "presentation_title": {"ja": "講演・口頭発表等の例"}}}
+{"insert": {"type": "teaching_experience", "id": "10011"}, "merge": {"display": "closed", "major_achievement": false, "subject_name": {"ja": "音響信号処理"}, "from_date": "2024-04"}}
+{"insert": {"type": "association_memberships", "id": "10012"}, "merge": {"display": "closed", "major_achievement": false, "academic_society_name": {"ja": "所属学協会の例"}}}
+{"insert": {"type": "works", "id": "10013"}, "merge": {"display": "closed", "major_achievement": false, "work_title": {"ja": "Works（作品等）の例"}}}
+{"insert": {"type": "research_projects", "id": "10014"}, "merge": {"display": "closed", "major_achievement": false, "research_project_title": {"ja": "共同研究・競争的資金等の研究課題の例"}}}
+{"insert": {"type": "industrial_property_rights", "id": "10015"}, "merge": {"display": "closed", "major_achievement": false, "industrial_property_right_title": {"ja": "産業財産権の例"}, "industrial_property_right_type": "patent_right"}}
+{"insert": {"type": "social_contribution", "id": "10016"}, "merge": {"display": "closed", "major_achievement": false, "social_contribution_title": {"ja": "社会貢献活動の例"}, "social_contribution_roles": ["appearance"]}}
+{"insert": {"type": "media_coverage", "id": "10017"}, "merge": {"display": "closed", "major_achievement": false, "media_coverage_title": {"ja": "メディア報道の例"}}}
+{"insert": {"type": "academic_contribution", "id": "10018"}, "merge": {"display": "closed", "major_achievement": false, "academic_contribution_title": {"ja": "学術貢献活動の例"}, "academic_contribution_roles": ["planning_etc"]}}
+{"insert": {"type": "others", "id": "10019"}, "merge": {"display": "closed", "major_achievement": false, "other_title": {"ja": "その他の例"}}}
+{"insert": {"type": "research_data", "id": "10020"}, "merge": {"display": "closed", "major_achievement": false, "research_data_title": {"ja": "研究データの例"}, "posted_date": "2026"}}

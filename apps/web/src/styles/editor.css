@@ -1,0 +1,185 @@
+.listPanel {
+  position: sticky;
+  top: 14px;
+  overflow: hidden;
+}
+.listHead {
+  padding: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.listHead h2 {
+  font-size: 1.05rem;
+}
+.listHead small {
+  margin-left: 0.2rem;
+}
+.listHead label.search {
+  position: relative;
+  margin: 0.6rem 0;
+}
+.search input:not([type='checkbox']) {
+  padding-left: 2.3rem;
+}
+.search svg {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.65rem;
+  width: 17px;
+  color: #657d83;
+}
+.recordList {
+  overflow: auto;
+  max-height: max(302px, calc(100vh - 421px));
+  scrollbar-width: thin;
+}
+.recordList button {
+  width: 100%;
+  display: block;
+  border: none;
+  border-radius: 0;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid #e8eeee;
+}
+.recordList button:focus-visible {
+  outline-offset: -4px;
+}
+.recordList .selected {
+  background: #eaf6f2;
+  box-shadow: inset 4px 0 var(--teal);
+}
+.typeTag {
+  background: #edf1f3;
+  color: #496270;
+  max-width: 80%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.selected .typeTag {
+  background: #c9e9de;
+  color: #0a5347;
+}
+.recordList strong {
+  margin-top: 0.45rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 550;
+}
+.filterNotice {
+  padding: 0.7rem 1.1rem;
+  border-radius: 13px 13px 0 0;
+  background: #ffefd9;
+  color: #783e15;
+  font-size: 0.92rem;
+}
+.panelHead,
+.editBar {
+  padding: 1.25rem 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.fields {
+  padding: 0.3rem 1.8rem 1.5rem;
+}
+.fieldHint {
+  margin: 1.1rem 1.8rem 0;
+  font-size: 0.9rem;
+}
+#member-help {
+  display: block;
+  margin: -0.5rem 0 1rem;
+}
+.fields [aria-invalid='true'] {
+  border-color: #b94823;
+  background: #fff6f0;
+}
+.field {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5ebed;
+  align-items: start;
+  gap: 0.7rem;
+}
+.fieldKey {
+  padding-top: 0.25rem;
+}
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+}
+.field .optional,
+.field .required {
+  font-size: 0.74rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  padding: 0.13rem 0.42rem;
+}
+.fieldKey small {
+  display: block;
+  margin-top: 0.22rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+.field label {
+  margin: 0.4rem 0;
+}
+.nested {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.nested .nested {
+  padding-left: 0.5rem;
+  border-left: 2px solid #e1ebea;
+}
+.subfield {
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+.subLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  padding-top: 0.6rem;
+  color: var(--muted);
+  max-width: 9rem;
+}
+.listItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+.compact {
+  gap: 0.1rem;
+}
+.compact button {
+  font-size: 0.84rem;
+  padding: 0.25rem 0.45rem;
+  min-height: 32px;
+}
+.field button svg {
+  width: 16px;
+  height: 16px;
+}
+.addField {
+  margin: 1.2rem 0 0;
+}
+.editBar {
+  background: #fbfdfd;
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+  position: sticky;
+  bottom: 0;
+  border-radius: 0 0 13px 13px;
+  z-index: 2;
+}

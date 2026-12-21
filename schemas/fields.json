@@ -1,0 +1,6398 @@
+{
+  "researchers": {
+    "title": "基本情報",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "研究者情報 IRI 識別子（リソース",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "「researchers」固定。",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "permalink": {
+        "type": "string",
+        "title": "パーマリンク"
+      },
+      "login_id": {
+        "type": "string",
+        "title": "ログイン ID"
+      },
+      "password": {
+        "type": "string",
+        "title": "パスワード"
+      },
+      "previous_password": {
+        "type": "string",
+        "title": "使用中のパスワード"
+      },
+      "role": {
+        "type": "string",
+        "title": "権限"
+      },
+      "email": {
+        "type": "string",
+        "title": "メールアドレス"
+      },
+      "receive_email": {
+        "type": "boolean",
+        "title": "e メール受信可否"
+      },
+      "mobile_email": {
+        "type": "string",
+        "title": "携帯メール"
+      },
+      "receive_mobile_email": {
+        "type": "boolean",
+        "title": "mobile_email"
+      },
+      "other_email": {
+        "type": "string",
+        "title": "その他のメール"
+      },
+      "receive_other_email": {
+        "type": "boolean",
+        "title": "その他のメール受信可否"
+      },
+      "gender": {
+        "type": "string",
+        "title": "性別"
+      },
+      "display_gender": {
+        "type": "string",
+        "title": "性別 公開の有無"
+      },
+      "birth_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "生年月日"
+      },
+      "death_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "没年月日（更新不可）",
+        "readOnly": true
+      },
+      "timezone": {
+        "type": "string",
+        "title": "タイムゾーン"
+      },
+      "language": {
+        "type": "string",
+        "title": "デフォルト表示言語"
+      },
+      "family_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "ja-Kana": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "姓"
+      },
+      "given_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "ja-Kana": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "名"
+      },
+      "display_name_kana": {
+        "type": "string",
+        "title": "氏名（カナ） 公開の有無"
+      },
+      "nickname": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "title": "通称等の別名"
+      },
+      "display_nickname": {
+        "type": "string",
+        "title": "通称等の別名 公開の有無"
+      },
+      "alternate_names": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "業績で使う名前"
+      },
+      "image": {
+        "type": "string",
+        "title": "アバター（更新不可）",
+        "readOnly": true
+      },
+      "display_image": {
+        "type": "string",
+        "title": "アバター 公開の有無"
+      },
+      "nationality": {
+        "type": "string",
+        "title": "国籍・地域"
+      },
+      "contact_point": {
+        "type": "string",
+        "title": "公開用メールアドレス"
+      },
+      "display_contact_point": {
+        "type": "string",
+        "title": "公開用メールアドレス 公開の有無"
+      },
+      "affiliations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rm:institution_code": {
+              "type": "string",
+              "title": "機関コード",
+              "readOnly": true
+            },
+            "affiliation_type": {
+              "type": "string",
+              "title": "所属区分",
+              "x-options": {
+                "general_full_time_researcher": "常勤研究者",
+                "general_full_time_staff": "常勤職員",
+                "general_part_time_researcher": "非常勤研究員・職員",
+                "general_doctoral_researcher": "博士研究員",
+                "general_doctoral_course": "博士課程",
+                "general_masters_course": "修士課程",
+                "general_undergraduate": "学部生",
+                "general_others": "その他（大学等）",
+                "company": "企業",
+                "government": "政府・地方自治体",
+                "npo_ngo": "NPO・NGO",
+                "independent_researcher": "独立系研究者",
+                "others": "その他"
+              }
+            },
+            "affiliation": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "所属 所属名"
+            },
+            "section": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "所属 部署名"
+            },
+            "job": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "所属 職名"
+            },
+            "job_class": {
+              "type": "string",
+              "title": "所属 職階",
+              "x-options": {
+                "executive": "機関の長相当",
+                "prof_lv": "教授相当",
+                "associate_prof_lecturer_lv": "准教授・常勤専任講師相当",
+                "assistant_prof_lv": "助教相当",
+                "researcher_postdoc_lv": "研究員・ポスドク相当",
+                "lecturer": "非常勤講師相当",
+                "research_assistance": "研究・教育補助者相当",
+                "research_admin": "研究管理者相当",
+                "r_d_engineer": "研究開発・技術者相当",
+                "curator": "司書・学芸員相当",
+                "expert_etc": "医師などの専門家相当",
+                "teacher": "教員相当",
+                "communicator": "コミュニケーター相当",
+                "others": "その他"
+              }
+            },
+            "job_title": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "所属 称号"
+            },
+            "effort_rate": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "title": "エフォート率（%）"
+            },
+            "display_affiliation": {
+              "type": "string",
+              "title": "所属 所属名・部署名 公開の有無"
+            },
+            "display_job": {
+              "type": "string",
+              "title": "所属 職名・称号 公開の有無"
+            }
+          },
+          "write": {
+            "required": [
+              "affiliation",
+              "affiliation_type",
+              "job_class"
+            ]
+          }
+        },
+        "title": "所属"
+      },
+      "degrees": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "degree": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "学位名"
+            },
+            "rm:institution_code": {
+              "type": "string",
+              "title": "学位 授与機関の機関コード",
+              "readOnly": true
+            },
+            "degree_institution": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "学位 授与機関"
+            },
+            "degree_date": {
+              "type": "string",
+              "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+              "title": "学位 取得年月",
+              "write": {
+                "maxLength": 7
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "degree"
+            ]
+          }
+        },
+        "title": "学位"
+      },
+      "display_degree": {
+        "type": "string",
+        "title": "学位 公開の有無"
+      },
+      "profile": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 32000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 32000
+            }
+          }
+        },
+        "title": "プロフィール"
+      },
+      "display_profile": {
+        "type": "string",
+        "title": "プロフィール 公開の有無",
+        "write": {
+          "enum": [
+            "disclosed",
+            "researchers_only"
+          ]
+        }
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL",
+                "url_en": "英語版 URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "display_url": {
+        "type": "string",
+        "title": "URL 公開の有無"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "erad_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "研究者番号"
+          },
+          "orc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ORCID iD",
+            "readOnly": true
+          },
+          "researcher_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Researcher ID"
+          },
+          "j_global_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "J-Global ID",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "rm:erad_id_verified": {
+        "type": "boolean",
+        "title": "研究者番号が検証されているかど",
+        "readOnly": true
+      },
+      "rm:orc_id_verified": {
+        "type": "boolean",
+        "title": "ORCID iD が検証されているかど",
+        "readOnly": true
+      },
+      "display_erad_id": {
+        "type": "string",
+        "title": "研究者番号 公開の有無"
+      },
+      "display_orc_id": {
+        "type": "string",
+        "title": "ORCID iD 公開の有無"
+      },
+      "display_researcher_id": {
+        "type": "string",
+        "title": "Researcher ID 公開の有無"
+      },
+      "display_j_global_id": {
+        "type": "string",
+        "title": "J-Global ID 公開の有無"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      }
+    },
+    "section": "3.2.1.1",
+    "requiredNew": []
+  },
+  "research_interests": {
+    "title": "研究キーワード",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名\"research_interests\"固",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "keyword": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究キーワード"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      }
+    },
+    "section": "3.5.1.1",
+    "requiredNew": [
+      "keyword"
+    ]
+  },
+  "research_areas": {
+    "title": "研究分野",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義フ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名\"research_areas\"",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "discipline_number": {
+        "type": "string",
+        "title": "研究分野 大分類番号",
+        "write": {
+          "pattern": "^A[0-9]{3}$"
+        }
+      },
+      "item_number": {
+        "type": "string",
+        "title": "研究分野 小分類番号",
+        "write": {
+          "pattern": "^A[0-9]{5}$"
+        }
+      },
+      "discipline": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "title": "研究分野 大分類名",
+        "readOnly": true
+      },
+      "research_field": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          }
+        },
+        "title": "研究分野 小分類名",
+        "readOnly": true
+      },
+      "research_keyword": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究分野 キーワード"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      }
+    },
+    "section": "3.5.1.2",
+    "requiredNew": [
+      "discipline_number",
+      "item_number"
+    ]
+  },
+  "research_experience": {
+    "title": "経歴",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイル",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "rm:institution_code": {
+        "type": "string",
+        "title": "機関コード",
+        "readOnly": true
+      },
+      "affiliation": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "所属名"
+      },
+      "section": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "部署名"
+      },
+      "job": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "職名"
+      },
+      "job_class": {
+        "type": "string",
+        "title": "職階",
+        "x-options": {
+          "executive": "機関の長相当",
+          "prof_lv": "教授相当",
+          "associate_prof_lecturer_lv": "准教授・常勤専任講師相当",
+          "assistant_prof_lv": "助教相当",
+          "researcher_postdoc_lv": "研究員・ポスドク相当",
+          "lecturer": "非常勤講師相当",
+          "research_assistance": "研究・教育補助者相当",
+          "research_admin": "研究管理者相当",
+          "r_d_engineer": "研究開発・技術者相当",
+          "curator": "司書・学芸員相当",
+          "expert_etc": "医師などの専門家相当",
+          "teacher": "教員相当",
+          "communicator": "コミュニケーター相当",
+          "others": "その他"
+        }
+      },
+      "job_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "称号"
+      },
+      "note": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 100
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 100
+            }
+          }
+        },
+        "title": "備考"
+      },
+      "address_country": {
+        "type": "string",
+        "title": "国・地域",
+        "write": {
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.3",
+    "requiredNew": [
+      "affiliation"
+    ]
+  },
+  "education": {
+    "title": "学歴",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "rm:institution_code": {
+        "type": "string",
+        "title": "機関コード",
+        "readOnly": true
+      },
+      "affiliation": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "学校名"
+      },
+      "department": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "学部・研究科等"
+      },
+      "cource": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "学科等"
+      },
+      "course": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "学科等（レスポンス例）"
+      },
+      "note": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 100
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 100
+            }
+          }
+        },
+        "title": "備考"
+      },
+      "address_country": {
+        "type": "string",
+        "title": "国・地域",
+        "write": {
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.4",
+    "requiredNew": [
+      "affiliation"
+    ]
+  },
+  "committee_memberships": {
+    "title": "委員歴",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（期間）（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（期間） （To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "committee_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "委員名"
+      },
+      "association": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "団体名"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "特記事項"
+      },
+      "committee_type": {
+        "type": "string",
+        "title": "団体区分",
+        "x-options": {
+          "society": "学協会",
+          "government": "政府",
+          "autonomy": "自治体",
+          "others": "その他"
+        }
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.5",
+    "requiredNew": [
+      "committee_name"
+    ]
+  },
+  "awards": {
+    "title": "受賞",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "award_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "賞名"
+      },
+      "winners": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "受賞者（受賞グループ）"
+      },
+      "award_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "（対象業績）タイトル"
+      },
+      "association": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "授与機関"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "award_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "受賞年月",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "award_type": {
+        "type": "string",
+        "title": "受賞区分",
+        "x-options": {
+          "international_academic_award": "国内外の国際的学術賞",
+          "international_society": "国際学会・会議・シンポジウム等の賞",
+          "japan_society": "国内学会・会議・シンポジウム等の賞",
+          "official_journal": "学会誌・学術雑誌による顕彰",
+          "publisher": "出版社・新聞社・財団等の賞",
+          "others": "その他の賞"
+        }
+      },
+      "address_country": {
+        "type": "string",
+        "title": "受賞国・地域",
+        "write": {
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.6",
+    "requiredNew": [
+      "award_name"
+    ]
+  },
+  "published_papers": {
+    "title": "論文",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名\"published_papers\"固",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "paper_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "論文タイトル"
+      },
+      "authors": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "著者"
+      },
+      "published_paper_owner_roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "x-options": {
+            "lead": "筆頭著者",
+            "last": "ラスト（シニア）オーサー",
+            "corresponding": "責任著者"
+          }
+        },
+        "title": "担当区分"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "publisher": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "出版者・発行元"
+      },
+      "publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "出版年月（日）"
+      },
+      "publication_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "誌名（出版物名）"
+      },
+      "volume": {
+        "type": "string",
+        "title": "巻",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "number": {
+        "type": "string",
+        "title": "号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "starting_page": {
+        "type": "string",
+        "title": "開始ページ",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "ending_page": {
+        "type": "string",
+        "title": "終了ページ",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "write": {
+            "pattern": "^[a-z]{3}$"
+          }
+        },
+        "title": "記述言語"
+      },
+      "referee": {
+        "type": "boolean",
+        "title": "査読の有無"
+      },
+      "invited": {
+        "type": "boolean",
+        "title": "招待の有無"
+      },
+      "published_paper_type": {
+        "type": "string",
+        "title": "掲載種別",
+        "x-options": {
+          "scientific_journal": "研究論文（学術雑誌）",
+          "international_conference_proceedings": "研究論文（国際会議プロシーディングス）",
+          "research_institution": "研究論文（大学，研究機関等紀要）",
+          "symposium": "研究論文（研究会，シンポジウム資料等）",
+          "research_society": "研究論文（その他学術会議資料等）",
+          "in_book": "論文集（書籍）内論文",
+          "master_thesis": "学位論文（修士）",
+          "doctoral_thesis": "学位論文（博士）",
+          "others": "学位論文（その他）"
+        }
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          },
+          "embargo_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+            "title": "公開開始（予定）日",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "is_international_journal": {
+        "type": "boolean",
+        "title": "国際・国内誌"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "rm:is_open_access": {
+        "type": "boolean",
+        "title": "オープンアクセスか否か",
+        "readOnly": true
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^10[.][^/\\s]+/[^\\s]+$"
+              }
+            },
+            "title": "DOI"
+          },
+          "issn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ISSN"
+          },
+          "e_issn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "eISSN"
+          },
+          "isbn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ISBN"
+          },
+          "dblp_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "DBLP ID",
+            "readOnly": true
+          },
+          "jamas_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "医中誌 Web ID",
+            "readOnly": true
+          },
+          "j_global_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "JGlobalID",
+            "readOnly": true
+          },
+          "cinii_na_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Articles ID",
+            "readOnly": true
+          },
+          "cinii_nc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Books ID",
+            "readOnly": true
+          },
+          "cinii_cr_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Research ID",
+            "readOnly": true
+          },
+          "orcid_put_cd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ORCID の Put Code",
+            "readOnly": true
+          },
+          "arxiv_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "arXiv ID",
+            "readOnly": true
+          },
+          "pm_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Pubmed ID",
+            "readOnly": true
+          },
+          "pmc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "PubMed Central 記事 ID",
+            "readOnly": true
+          },
+          "scopus_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "SCOPUS ID",
+            "readOnly": true
+          },
+          "wos_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Web of Science ID",
+            "readOnly": true
+          },
+          "bibcode": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bibcode",
+            "readOnly": true
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等",
+            "readOnly": true
+          },
+          "openalex_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "OpenAlex ID",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL",
+                "doi": "DOI"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            },
+            "embargo_date": {
+              "type": "string",
+              "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+              "title": "公開開始（予定）日"
+            },
+            "doi_type": {
+              "type": "string",
+              "title": "DOI ランディング先",
+              "x-options": {
+                "publisher_site": "出版者サイト",
+                "repository": "リポジトリ",
+                "others": "その他"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "related_url": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "関連情報 URL"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.7",
+    "requiredNew": [
+      "paper_title",
+      "publication_date"
+    ]
+  },
+  "misc": {
+    "title": "MISC",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパス",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示す",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固定-",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "paper_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "MISC タイトル"
+      },
+      "authors": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "著者"
+      },
+      "published_paper_owner_roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "x-options": {
+            "lead": "筆頭著者",
+            "last": "ラスト（シニア）オーサー",
+            "corresponding": "責任著者"
+          }
+        },
+        "title": "担当区分"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "publisher": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "出版者・発行元"
+      },
+      "publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "出版年月（日）"
+      },
+      "publication_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "誌名（出版物名）"
+      },
+      "volume": {
+        "type": "string",
+        "title": "巻",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "number": {
+        "type": "string",
+        "title": "号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "starting_page": {
+        "type": "string",
+        "title": "開始ページ",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "ending_page": {
+        "type": "string",
+        "title": "終了ページ",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "write": {
+            "pattern": "^[a-z]{3}$"
+          }
+        },
+        "title": "記述言語"
+      },
+      "referee": {
+        "type": "boolean",
+        "title": "査読の有無"
+      },
+      "invited": {
+        "type": "boolean",
+        "title": "依頼の有無"
+      },
+      "misc_type": {
+        "type": "string",
+        "title": "掲載種別",
+        "x-options": {
+          "report_scientific_journal": "速報，短報，研究ノート等（学術雑誌）",
+          "report_research_institution": "速報，短報，研究ノート等（大学，研究機関紀要）",
+          "summary_international_conference": "研究発表ペーパー・要旨（国際会議）",
+          "summary_national_conference": "研究発表ペーパー・要旨（全国大会，その他学術会議）",
+          "technical_report": "機関テクニカルレポート，技術報告書，プレプリント等",
+          "introduction_scientific_journal": "記事・総説・解説・論説等（学術雑誌）",
+          "introduction_international_proceedings": "記事・総説・解説・論説等（国際会議プロシーディングズ）",
+          "introduction_research_institution": "記事・総説・解説・論説等（大学・研究所紀要）",
+          "introduction_commerce_magazine": "記事・総説・解説・論説等（商業誌、新聞、ウェブメディア）",
+          "introduction_other": "記事・総説・解説・論説等（その他）",
+          "lecture_materials": "講演資料等（セミナー，チュートリアル，講習，講義他）",
+          "book_review": "書評論文,書評,文献紹介等",
+          "meeting_report": "会議報告等",
+          "others": "その他"
+        }
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          },
+          "embargo_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+            "title": "公開開始（予定）日",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "is_international_journal": {
+        "type": "boolean",
+        "title": "国際・国内誌"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "rm:is_open_access": {
+        "type": "boolean",
+        "title": "オープンアクセスか否か",
+        "readOnly": true
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^10[.][^/\\s]+/[^\\s]+$"
+              }
+            },
+            "title": "DOI"
+          },
+          "issn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ISSN"
+          },
+          "e_issn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "eISSN"
+          },
+          "isbn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ISBN"
+          },
+          "dblp_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "DBLP ID",
+            "readOnly": true
+          },
+          "jamas_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "医中誌 Web ID",
+            "readOnly": true
+          },
+          "j_global_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "JGlobalID",
+            "readOnly": true
+          },
+          "cinii_na_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Articles ID",
+            "readOnly": true
+          },
+          "cinii_nc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Books ID",
+            "readOnly": true
+          },
+          "cinii_cr_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "CiNii Research ID",
+            "readOnly": true
+          },
+          "orcid_put_cd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ORCID の Put Code",
+            "readOnly": true
+          },
+          "arxiv_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "arXiv ID",
+            "readOnly": true
+          },
+          "pm_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Pubmed ID",
+            "readOnly": true
+          },
+          "pmc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "PubMed Central 記事 ID",
+            "readOnly": true
+          },
+          "scopus_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "SCOPUS ID",
+            "readOnly": true
+          },
+          "wos_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Web of Science ID",
+            "readOnly": true
+          },
+          "bibcode": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bibcode",
+            "readOnly": true
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいたの共同研究・競争的資金等の業績",
+            "readOnly": true
+          },
+          "openalex_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "OpenAlex ID",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL",
+                "doi": "DOI"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            },
+            "embargo_date": {
+              "type": "string",
+              "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+              "title": "公開開始（予定）日"
+            },
+            "doi_type": {
+              "type": "string",
+              "title": "DOI ランディング先",
+              "x-options": {
+                "publisher_site": "出版者サイト",
+                "repository": "リポジトリ",
+                "others": "その他"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "related_url": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "関連情報 URL"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.8",
+    "requiredNew": [
+      "paper_title",
+      "publication_date"
+    ]
+  },
+  "books_etc": {
+    "title": "書籍等出版物",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "book_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "書籍等出版物タイトル"
+      },
+      "book_owner_role": {
+        "type": "string",
+        "title": "担当区分",
+        "x-options": {
+          "single_work": "単著",
+          "joint_work": "共著",
+          "single_translation": "単訳",
+          "joint_translation": "共訳",
+          "editor": "編者（編著者）",
+          "joint_editor": "共編者（共編著者）",
+          "supervisor": "監修",
+          "contributor": "分担執筆",
+          "editing_translation": "編訳",
+          "compilation": "編纂",
+          "others": "その他"
+        }
+      },
+      "authors": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "著者（翻訳者）"
+      },
+      "originators": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "原著者"
+      },
+      "book_owner_range": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "担当範囲"
+      },
+      "publisher": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "出版者・発行元"
+      },
+      "publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "出版年月（日）"
+      },
+      "total_page": {
+        "type": "string",
+        "title": "総ページ数",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "rep_page": {
+        "type": "string",
+        "title": "担当ページ",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "write": {
+            "pattern": "^[a-z]{3}$"
+          }
+        },
+        "title": "記述言語"
+      },
+      "referee": {
+        "type": "boolean",
+        "title": "査読の有無"
+      },
+      "book_type": {
+        "type": "string",
+        "title": "著書種別",
+        "x-options": {
+          "scholarly_book": "学術書",
+          "dictionary_or_encycropedia": "事典・辞書",
+          "textbook": "教科書・概説・概論",
+          "report": "調査報告書",
+          "general_book": "一般書・啓蒙書",
+          "musical_material": "音楽資料",
+          "film_or_video": "映像",
+          "image_material": "画像",
+          "phonetic_material": "音声",
+          "map": "地図",
+          "others": "その他"
+        }
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^10[.][^/\\s]+/[^\\s]+$"
+              }
+            },
+            "title": "DOI"
+          },
+          "isbn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "ISBN"
+          },
+          "asin": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^[A-Za-z0-9]+$"
+              }
+            },
+            "title": "ASIN コード"
+          },
+          "ean": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^[A-Za-z0-9]+$"
+              }
+            },
+            "title": "EAN コード"
+          },
+          "cinii_nc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cinii Books ID",
+            "readOnly": true
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL",
+                "doi": "DOI"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.9",
+    "requiredNew": [
+      "book_title"
+    ]
+  },
+  "presentations": {
+    "title": "講演・口頭発表等",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパス",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示す",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固定-",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "presentation_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "講演・口頭発表等タイトル"
+      },
+      "presenters": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "講演者"
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "会議名"
+      },
+      "publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "発表年月日"
+      },
+      "from_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "開催年月日（From）"
+      },
+      "to_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "開催年月日（To）"
+      },
+      "invited": {
+        "type": "boolean",
+        "title": "招待の有無"
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "write": {
+            "pattern": "^[a-z]{3}$"
+          }
+        },
+        "title": "記述言語"
+      },
+      "presentation_type": {
+        "type": "string",
+        "title": "会議種別",
+        "x-options": {
+          "oral_presentation": "口頭発表（一般）",
+          "invited_oral_presentation": "口頭発表（招待・特別）",
+          "keynote_oral_presentation": "口頭発表（基調）",
+          "poster_presentation": "ポスター発表",
+          "public_symposium": "シンポジウム・ワークショップ パネル（公募）",
+          "nominated_symposium": "シンポジウム・ワークショップ パネル（指名）",
+          "public_discourse": "公開講演，セミナー，チュートリアル，講習，講義等",
+          "media_report": "メディア報道等",
+          "others": "その他"
+        }
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "promoter": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "主催者"
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "開催地"
+      },
+      "address_country": {
+        "type": "string",
+        "title": "国・地域",
+        "write": {
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "is_international_presentation": {
+        "type": "boolean",
+        "title": "国際会議かどうか。"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "rm:is_open_access": {
+        "type": "boolean",
+        "title": "オープンアクセスか否か",
+        "readOnly": true
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研究",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.10",
+    "requiredNew": [
+      "presentation_title"
+    ]
+  },
+  "teaching_experience": {
+    "title": "担当経験のある科目（授業）",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "subject_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "科目名"
+      },
+      "rm:institution_code": {
+        "type": "string",
+        "title": "機関コード",
+        "readOnly": true
+      },
+      "institution_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "機関名"
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "teaching_experience_type": {
+        "type": "string",
+        "title": "科目区分",
+        "x-options": {
+          "undergraduate_liberal_arts": "学部教養科目",
+          "undergraduate_special_subjects": "学部専門科目",
+          "graduate_school_liberal_arts_course": "大学院教養科目",
+          "postgraduate_courses": "大学院専門科目",
+          "others": "その他"
+        }
+      },
+      "address_country": {
+        "type": "string",
+        "title": "国・地域",
+        "write": {
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.11",
+    "requiredNew": [
+      "subject_name"
+    ]
+  },
+  "association_memberships": {
+    "title": "所属学協会",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "academic_society_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "所属学協会名"
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.12",
+    "requiredNew": [
+      "academic_society_name"
+    ]
+  },
+  "works": {
+    "title": "Works（作品等）",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "work_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "作品名"
+      },
+      "creators": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "発表者"
+      },
+      "work_type": {
+        "type": "string",
+        "title": "作品分類",
+        "x-options": {
+          "artistic_activity": "芸術活動",
+          "architectural_works": "建築作品",
+          "software": "コンピュータソフト",
+          "database": "データベース",
+          "web_service": "Web サービス",
+          "educational_materials": "教材",
+          "others": "その他"
+        }
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）"
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）"
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": ""
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "発表内容"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^10[.][^/\\s]+/[^\\s]+$"
+              }
+            },
+            "title": "DOI"
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の業",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.13",
+    "requiredNew": [
+      "work_title"
+    ]
+  },
+  "research_projects": {
+    "title": "共同研究・競争的資金等の研究課題",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイル",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名\"research_projects\"固",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "research_project_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究課題タイトル"
+      },
+      "investigators": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "担当研究者"
+      },
+      "offer_organization": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "提供機関"
+      },
+      "system_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "制度名"
+      },
+      "category": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究種目"
+      },
+      "institution_name": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究機関"
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "研究期間（年月）（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "研究期間（年月）（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "research_project_owner_role": {
+        "type": "string",
+        "title": "担当区分",
+        "x-options": {
+          "principal_investigator": "研究代表者",
+          "coinvestigator": "研究分担者",
+          "coinvestigator_not_use_grants": "連携研究者",
+          "others": "その他"
+        }
+      },
+      "overall_grant_amount": {
+        "type": "object",
+        "properties": {
+          "total_cost": {
+            "type": "string",
+            "title": "総額",
+            "write": {
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "direct_cost": {
+            "type": "string",
+            "title": "直接経費",
+            "write": {
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "indirect_cost": {
+            "type": "string",
+            "title": "間接経費",
+            "write": {
+              "pattern": "^[0-9]+$"
+            }
+          }
+        },
+        "title": "配分額"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "研究概要"
+      },
+      "fund_type": {
+        "type": "string",
+        "title": "資金種別",
+        "x-options": {
+          "competitive_research_funding": "競争的資金",
+          "industry_academia_cooperation": "産学連携による資金",
+          "others": "その他"
+        }
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "grant_number": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^[A-Za-z0-9-]+$"
+              }
+            },
+            "title": "課題番号"
+          },
+          "national_grant_number": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^JP[A-Za-z0-9]+$"
+              }
+            },
+            "title": "体系的番号"
+          },
+          "j_global_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "J-Global ID",
+            "readOnly": true
+          },
+          "rm:published_paper_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた論文の業績 ID",
+            "readOnly": true
+          },
+          "rm:misc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた MISC の業績 ID",
+            "readOnly": true
+          },
+          "rm:book_etc_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた書籍等出版物の業績 ID",
+            "readOnly": true
+          },
+          "rm:presentation_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた講演・口頭発表等の業績 ID",
+            "readOnly": true
+          },
+          "rm:award_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた受賞の業績 ID",
+            "readOnly": true
+          },
+          "rm:work_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた Works（作品等）の業績",
+            "readOnly": true
+          },
+          "rm:industrial_property_right_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた産業財産権の業績 ID",
+            "readOnly": true
+          },
+          "rm:social_contribution_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた社会貢献活動の業績 ID",
+            "readOnly": true
+          },
+          "rm:media_coverage_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいたメディア報道の業績 ID",
+            "readOnly": true
+          },
+          "rm:academic_contribution_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた学術貢献活動の業績 ID",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.14",
+    "requiredNew": [
+      "research_project_title"
+    ]
+  },
+  "industrial_property_rights": {
+    "title": "産業財産権",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "industrial_property_right_type": {
+        "type": "string",
+        "title": "産業財産権の種類",
+        "x-options": {
+          "patent_right": "特許権",
+          "utility_model_right": "実用新案権",
+          "design_right": "意匠権",
+          "trademark": "商標権"
+        }
+      },
+      "industrial_property_right_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "産業財産権名"
+      },
+      "inventors": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "発明者/考案者/創作者"
+      },
+      "application_number": {
+        "type": "string",
+        "title": "出願番号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "application_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "出願日"
+      },
+      "applicants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rm:institution_code": {
+              "type": "string",
+              "title": "出願人（機関） 機関コード",
+              "readOnly": true
+            },
+            "applicant": {
+              "type": "object",
+              "properties": {
+                "ja": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                },
+                "en": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              },
+              "title": "出願人（機関） 機関名"
+            }
+          }
+        },
+        "title": "出願人（機関） n 回繰り返し（n>=0）"
+      },
+      "patent_announcement_number": {
+        "type": "string",
+        "title": "公開番号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "patent_announcement_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "公開日"
+      },
+      "patent_publication_number": {
+        "type": "string",
+        "title": "公表番号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "patent_publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "公表日"
+      },
+      "patent_number": {
+        "type": "string",
+        "title": "特許番号/登録番号",
+        "write": {
+          "maxLength": 100
+        }
+      },
+      "registration_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "登録日"
+      },
+      "issue_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "発行日"
+      },
+      "right_holder": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "権利者"
+      },
+      "applicant_country": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "出願国"
+      },
+      "acquisition_country": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "取得国"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "j_global_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "JGlobal ID",
+            "readOnly": true
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.15",
+    "requiredNew": [
+      "industrial_property_right_title",
+      "industrial_property_right_type"
+    ]
+  },
+  "social_contribution": {
+    "title": "社会貢献活動",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名\"social_contribution\"固",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "social_contribution_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "社会貢献活動タイトル"
+      },
+      "social_contribution_roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "x-options": {
+            "appearance": "出演",
+            "panelist": "パネリスト",
+            "commentator": "コメンテーター",
+            "presenter": "司会",
+            "coverage_cooperation": "取材協力",
+            "chief": "編集長",
+            "interviewer": "インタビュアー",
+            "editor": "編集",
+            "lecturer": "講師",
+            "advisor": "助言・指導",
+            "informant": "情報提供",
+            "planner": "企画",
+            "organizing_member": "運営参加・支援",
+            "demonstrator": "実演",
+            "investigator": "調査担当",
+            "report_writing": "報告書執筆",
+            "contribution": "寄稿",
+            "others": "その他"
+          }
+        },
+        "title": "役割"
+      },
+      "promoter": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "主催者・発行元"
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "イベント・番組・新聞雑誌名"
+      },
+      "from_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月日（From）"
+      },
+      "to_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月日（To）"
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "場所・掲載箇所"
+      },
+      "social_contribution_type": {
+        "type": "string",
+        "title": "社会貢献活動種別",
+        "x-options": {
+          "media_report": "テレビ・ラジオ番組",
+          "paper": "新聞・雑誌",
+          "internet": "インターネット",
+          "pr": "会誌・広報誌",
+          "lecture": "講演会",
+          "seminar": "セミナー・ワークショップ",
+          "festival": "フェスティバル",
+          "qualification_seminar": "資格認定講習",
+          "visiting_lecture": "出前授業",
+          "research_advise": "研究指導",
+          "open_college": "施設一般公開",
+          "science_cafe": "サイエンスカフェ",
+          "meeting": "対話型集会・市民会議",
+          "investigation": "調査",
+          "others": "その他"
+        }
+      },
+      "audience": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "対象"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.16",
+    "requiredNew": [
+      "social_contribution_title",
+      "social_contribution_roles"
+    ]
+  },
+  "media_coverage": {
+    "title": "メディア報道",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "media_coverage_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "メディア報道タイトル"
+      },
+      "writer_myself": {
+        "type": "string",
+        "title": "執筆者（自身かどうか）"
+      },
+      "publisher": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "発行元・放送局"
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "番組・新聞雑誌名"
+      },
+      "publication_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "報道年月（日）"
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "掲載箇所"
+      },
+      "media_coverage_type": {
+        "type": "string",
+        "title": "メディア報道種別",
+        "x-options": {
+          "media_report": "テレビ・ラジオ番組",
+          "paper": "新聞・雑誌",
+          "internet": "インターネットメディア",
+          "pr": "会誌・広報誌",
+          "others": "その他"
+        }
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.17",
+    "requiredNew": [
+      "media_coverage_title"
+    ]
+  },
+  "academic_contribution": {
+    "title": "学術貢献活動",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "academic_contribution_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "学術貢献活動タイトル"
+      },
+      "academic_contribution_type": {
+        "type": "string",
+        "title": "学術貢献活動種別",
+        "x-options": {
+          "academic_society_etc": "学会・研究会等",
+          "competition_etc": "大会・シンポジウム等",
+          "exhibition": "展覧会",
+          "review": "審査・学術的助言",
+          "academic_research": "学術調査",
+          "peer_review_etc": "査読等",
+          "cultural_property_protection": "文化財保護",
+          "others": "その他"
+        }
+      },
+      "academic_contribution_roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "x-options": {
+            "planning_etc": "企画立案・運営等",
+            "panel_chair_etc": "パネル司会・セッションチェア等",
+            "supervision": "監修",
+            "review": "審査・評価",
+            "academic_research_planning": "学術調査立案・実施",
+            "peer_review": "査読",
+            "save_or_restore": "保存・修復",
+            "others": "その他"
+          }
+        },
+        "title": "役割"
+      },
+      "promoter": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "主催者・責任者"
+      },
+      "from_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "実施年月日（From）"
+      },
+      "to_event_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "実施年月日（To）"
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "場所"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "is_international_collaboration": {
+        "type": "boolean",
+        "title": "国際共著・共同研究"
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいた共同研究・競争的資金等の研",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL"
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.18",
+    "requiredNew": [
+      "academic_contribution_title",
+      "academic_contribution_roles"
+    ]
+  },
+  "others": {
+    "title": "その他",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパ",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "other_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "その他タイトル"
+      },
+      "from_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（From）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "to_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "年月（To）",
+        "write": {
+          "maxLength": 7
+        }
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "内容"
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.19",
+    "requiredNew": [
+      "other_title"
+    ]
+  },
+  "research_data": {
+    "title": "研究データ",
+    "properties": {
+      "@context": {
+        "type": "string",
+        "title": "フィールド名の IRI 先定義ファイルパス",
+        "readOnly": true
+      },
+      "@id": {
+        "type": "string",
+        "title": "業績 IRI 識別子（リソースを一意に示す",
+        "readOnly": true
+      },
+      "@type": {
+        "type": "string",
+        "title": "業績種別名",
+        "readOnly": true
+      },
+      "@reverse": {
+        "type": "string",
+        "title": "親データ IRI 識別子（上記の内容で固定-",
+        "readOnly": true
+      },
+      "rm:creator_id": {
+        "type": "string",
+        "title": "作成者の会員 ID",
+        "readOnly": true
+      },
+      "rm:creator_type": {
+        "type": "string",
+        "title": "作成者種別",
+        "readOnly": true
+      },
+      "rm:created": {
+        "type": "string",
+        "title": "登録日時（GMT）",
+        "readOnly": true
+      },
+      "rm:modifier_id": {
+        "type": "string",
+        "title": "更新者の会員 ID",
+        "readOnly": true
+      },
+      "rm:modifier_type": {
+        "type": "string",
+        "title": "更新者種別",
+        "readOnly": true
+      },
+      "rm:modified": {
+        "type": "string",
+        "title": "更新日時（GMT）",
+        "readOnly": true
+      },
+      "rm:id": {
+        "type": "string",
+        "title": "業績 ID",
+        "readOnly": true
+      },
+      "rm:user_id": {
+        "type": "string",
+        "title": "会員 ID",
+        "readOnly": true
+      },
+      "research_data_title": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "研究データタイトル"
+      },
+      "creators": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          "en": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "write": {
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "title": "作成者"
+      },
+      "description": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 15000
+            }
+          }
+        },
+        "title": "概要"
+      },
+      "publisher": {
+        "type": "object",
+        "properties": {
+          "ja": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          },
+          "en": {
+            "type": "string",
+            "write": {
+              "maxLength": 500
+            }
+          }
+        },
+        "title": "出版者"
+      },
+      "posted_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "掲載日"
+      },
+      "updated_posted_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "掲載更新日"
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "write": {
+            "pattern": "^[a-z]{3}$"
+          }
+        },
+        "title": "記述言語"
+      },
+      "data_field": {
+        "type": "string",
+        "title": "データの分野",
+        "x-options": {
+          "Life Science": "ライフサイエンス",
+          "Informatics": "情報通信",
+          "Environmental science": "環境",
+          "Nanotechnology/Materials": "ナノテク・材料",
+          "Energy Engineering": "エネルギー",
+          "Manufacturing Technology": "ものづくり技術",
+          "Social Infrastructure": "社会基盤",
+          "Frontier Technology": "フロンティア",
+          "Humanities & Social Sciences": "人文・社会",
+          "Natural Science": "自然科学一般",
+          "Others": "その他"
+        }
+      },
+      "data_type": {
+        "type": "string",
+        "title": "データ種別",
+        "x-options": {
+          "Audiovisual": "オーディオビジュアル",
+          "AwardedItem": "授与物",
+          "Collection": "コレクション",
+          "ComputationalNotebook": "仮想ノートブック環境",
+          "DataPaper": "データ論文",
+          "Dataset": "データセット",
+          "Event": "イベント",
+          "Image": "画像",
+          "Instrument": "機器",
+          "InteractiveResource": "対話型リソース",
+          "Model": "モデル",
+          "OutputManagementPlan": "データマネジメントプラン等",
+          "PhysicalObject": "対象物",
+          "Preprint": "プレプリント",
+          "Project": "プロジェクト",
+          "Service": "サービス",
+          "Software2": "ソフトウエア",
+          "Sound": "音",
+          "Standard": "標準",
+          "StudyRegistration": "研究計画の詳細な説明（タイムスタンプ付）",
+          "Text": "テキスト",
+          "Workflow": "ワークフロー",
+          "Other": "その他"
+        }
+      },
+      "format": {
+        "type": "string",
+        "title": "フォーマット",
+        "write": {
+          "maxLength": 500
+        }
+      },
+      "dataset": {
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "type": "string",
+            "title": "ファイル名",
+            "readOnly": true
+          },
+          "dataset_type": {
+            "type": "string",
+            "title": "添付種別",
+            "readOnly": true
+          },
+          "dataset_other_type": {
+            "type": "object",
+            "properties": {
+              "ja": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "title": "添付種別その他",
+            "readOnly": true
+          },
+          "access_url": {
+            "type": "string",
+            "title": "添付ファイルの URL",
+            "readOnly": true
+          },
+          "rm:media_type": {
+            "type": "string",
+            "title": "メディアタイプ",
+            "readOnly": true
+          },
+          "rm:use_password": {
+            "type": "boolean",
+            "title": "パスワードの有無",
+            "readOnly": true
+          },
+          "thumbnail_url": {
+            "type": "string",
+            "title": "サムネイルの URL",
+            "readOnly": true
+          },
+          "embargo_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+            "title": "公開開始（予定）日",
+            "readOnly": true
+          }
+        },
+        "title": "添付ファイル",
+        "readOnly": true
+      },
+      "rm:is_open_access": {
+        "type": "boolean",
+        "title": "オープンアクセスか否か",
+        "readOnly": true
+      },
+      "identifiers": {
+        "type": "object",
+        "properties": {
+          "doi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "write": {
+                "pattern": "^10[.][^/\\s]+/[^\\s]+$"
+              }
+            },
+            "title": "DOI"
+          },
+          "rm:research_project_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "紐づいたの共同研究・競争的資金等の業績",
+            "readOnly": true
+          }
+        },
+        "title": "識別子"
+      },
+      "see_also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "title": "リソースの IRI"
+            },
+            "label": {
+              "type": "string",
+              "title": "対象リソースタイトル",
+              "x-options": {
+                "url": "URL",
+                "doi": "DOI"
+              }
+            },
+            "is_downloadable": {
+              "type": "boolean",
+              "title": "無償でアクセス可能"
+            },
+            "embargo_date": {
+              "type": "string",
+              "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+              "title": "公開開始（予定）日"
+            },
+            "doi_type": {
+              "type": "string",
+              "title": "DOI ランディング先",
+              "x-options": {
+                "publisher_site": "出版者サイト",
+                "repository": "リポジトリ",
+                "others": "その他"
+              }
+            },
+            "doi_type_name": {
+              "type": "string",
+              "title": "DOI ランディング先の名称",
+              "write": {
+                "maxLength": 500
+              }
+            }
+          },
+          "write": {
+            "required": [
+              "@id",
+              "label"
+            ]
+          }
+        },
+        "title": "関連リンク"
+      },
+      "related_url": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "関連情報 URL"
+      },
+      "rights": {
+        "type": "string",
+        "title": "ライセンス情報",
+        "write": {
+          "maxLength": 500
+        }
+      },
+      "access_right": {
+        "type": "string",
+        "title": "アクセス権",
+        "x-options": {
+          "open access": "公開",
+          "restricted access": "共有",
+          "metadata only access": "非共有・非公開",
+          "embargoed access": "公開期間猶予"
+        }
+      },
+      "access_rights_date": {
+        "type": "string",
+        "pattern": "^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$",
+        "title": "公開予定日"
+      },
+      "host_institution": {
+        "type": "string",
+        "title": "データ管理機関",
+        "write": {
+          "maxLength": 500
+        }
+      },
+      "custom_items": {
+        "type": "object",
+        "title": "カスタム項目"
+      },
+      "major_achievement": {
+        "type": "boolean",
+        "title": "主要な業績かどうか。"
+      },
+      "display": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "disclosed",
+          "researchers_only"
+        ],
+        "title": "公開の有無"
+      }
+    },
+    "section": "3.5.1.20",
+    "requiredNew": [
+      "research_data_title",
+      "posted_date"
+    ]
+  }
+}

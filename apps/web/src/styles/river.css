@@ -1,0 +1,523 @@
+.riverScope {
+  display: inline-flex;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+  background: #edf3f3;
+}
+.riverScope button {
+  color: #415e6a;
+  transition: none;
+  min-height: 34px;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  background: transparent;
+}
+.riverScope button[aria-pressed='true'] {
+  color: white;
+  background: var(--teal);
+}
+.riverScope button:focus-visible {
+  outline-offset: 1px;
+}
+.river {
+  --line: #d8dee6;
+  --gray: #536171;
+  --text: #1f2937;
+  --accent: #1d4ed8;
+  --axis: 8em;
+  --year: 4.5em;
+  --chart-size: 16px;
+  margin: 0;
+}
+.riverIntro {
+  margin: 0.5rem 0 1.15rem;
+}
+.riverNote {
+  font-size: 0.92rem;
+  margin: 0;
+}
+.riverRange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.riverRange button {
+  min-height: 34px;
+  width: 36px;
+  padding: 0;
+}
+.riverRange button:first-of-type svg {
+  transform: rotate(180deg);
+}
+
+/* Keep the plot independent of the form controls and the app's root font size. */
+.riverFrame,
+.riverTip,
+.riverCounts {
+  color: var(--text);
+  font:
+    var(--chart-size)/1.5 system-ui,
+    sans-serif;
+  text-rendering: auto;
+  font-synthesis: auto;
+}
+.riverFrame {
+  padding: 1em;
+  border-inline: 1px solid var(--line);
+}
+.riverFrame button {
+  display: block;
+  min-height: 0;
+  font: inherit;
+  cursor: help;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  transition: none;
+}
+.riverFrame button,
+.riverFrame button:hover {
+  background: transparent;
+}
+.riverFrame button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.riverLegend {
+  display: grid;
+  gap: 0.5em;
+  margin-bottom: 1em;
+}
+.riverMedia,
+.riverSymbols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+}
+.riverMedia {
+  line-height: 1.4;
+}
+.riverSymbols {
+  color: var(--gray);
+}
+.riverLegend button,
+.riverYears button {
+  text-decoration: underline dotted var(--line);
+  text-underline-offset: 4px;
+}
+.riverLegend button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+}
+.riverSymbols button {
+  min-height: 24px;
+  gap: 6px;
+}
+.riverSymbols button > * {
+  margin-inline: 2px;
+}
+.riverKey {
+  height: 8px;
+  width: 1.25em;
+  flex: none;
+  background: var(--gray);
+  border-radius: 2px;
+}
+.riverKey.secondary {
+  height: 6px;
+  background: color-mix(in srgb, var(--gray) 65%, white);
+}
+.riverFiscal {
+  margin: 0 0 0 auto;
+  font-size: 0.8em;
+  line-height: 1.6;
+  color: inherit;
+  text-align: right;
+}
+
+/* One continuous rule per year, behind both outputs and periods. */
+.riverScroll,
+.riverTable {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.riverScroll {
+  padding: 4px;
+  margin: -4px;
+  scroll-padding-inline: calc(var(--axis) + 4px) 4px;
+}
+.riverGrid {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--axis) minmax(0, 1fr);
+  min-width: calc(var(--axis) + var(--years) * var(--year));
+}
+.riverColumns {
+  display: grid;
+  grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+}
+.riverLines {
+  position: absolute;
+  inset: 0 0 0 var(--axis);
+  pointer-events: none;
+}
+.riverLines i {
+  border-left: 1px solid var(--line);
+}
+.riverLines i:last-child {
+  border-right: 1px solid var(--line);
+}
+.riverAxis {
+  position: sticky;
+  left: -4px;
+  z-index: 2;
+  background: white;
+  padding-right: 1em;
+  font:
+    600 1em/1.6 system-ui,
+    sans-serif;
+  margin: 0;
+}
+.riverYears {
+  text-align: center;
+  padding-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray);
+}
+.riverYears strong {
+  font-weight: inherit;
+}
+.riverYears button {
+  padding-block: 2px;
+  position: relative;
+  min-height: 28px;
+}
+.riverYears button:hover {
+  color: var(--text);
+  background: #f1f5f9;
+}
+.riverOutput {
+  padding-top: 8px;
+}
+.riverStack,
+.riverAwards > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.riverStack {
+  padding-block: 10px;
+}
+.riverBar {
+  --height: 8px;
+  position: relative;
+  width: 100%;
+  height: 11px;
+}
+.riverBar::before {
+  content: '';
+  position: absolute;
+  inset: 50% 3px auto;
+  transform: translateY(-50%);
+  height: var(--height);
+  border-radius: 2px;
+  background: var(--ink);
+}
+.riverBar.secondary {
+  --height: 6px;
+  height: 9px;
+}
+.riverBar.lead + .secondary {
+  margin-bottom: 3px;
+}
+.riverBar.secondary::before {
+  background: color-mix(in srgb, var(--ink) 65%, white);
+}
+.riverFrame .riverBar:hover {
+  background: #0000000d;
+  border-radius: 3px;
+}
+
+/* The star and ribbons are drawn locally, including in a file:// page. */
+.riverBadge {
+  display: block;
+  width: calc(var(--height, 8px) + 2px);
+  aspect-ratio: 1;
+  background: #dc9106;
+  color: transparent;
+  line-height: 0;
+  clip-path: polygon(50% 0%, 66% 29%, 100% 35%, 76% 60%, 81% 93%, 50% 78%, 19% 93%, 24% 60%, 0 35%, 34% 29%);
+}
+.riverBar .riverBadge {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+}
+.riverAwards {
+  padding-block: 4px;
+}
+.riverStar {
+  width: 24px;
+  height: 24px;
+}
+.riverMedal {
+  display: block;
+  position: relative;
+  width: 16px;
+  margin-inline: auto;
+}
+.riverMedal::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 -2px;
+  background: #bd4646;
+  clip-path: polygon(21% 0, 79% 0, 100% 92%, 76% 75%, 67% 100%, 50% 37%, 33% 100%, 24% 75%, 0% 92%);
+}
+.riverMedal .riverBadge {
+  width: 100%;
+  position: relative;
+}
+
+.riverSection,
+.riverTrack {
+  padding-block: 1em;
+}
+.riverLane {
+  position: relative;
+  height: 2.25em;
+}
+.riverLane .riverSpan {
+  position: absolute;
+  top: 0;
+  left: var(--start);
+  width: var(--duration);
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  /* Center the label over the visible part without shortening the line. */
+  padding-left: clamp(0px, var(--off-left, 0px) - var(--start), var(--duration));
+  padding-right: clamp(0px, var(--off-right, 0px) - 100% + var(--start) + var(--duration), var(--duration));
+}
+.riverSpan::after {
+  content: '';
+  position: absolute;
+  inset: auto min(3px, 20%) 3px;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.riverSpan.point::after {
+  height: 8px;
+  left: 0;
+  width: 4px;
+}
+.riverSpanLabel {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 3px;
+  margin-bottom: 10px;
+}
+.riverSpan:hover {
+  color: var(--accent);
+}
+
+.riverTip {
+  position: fixed;
+  z-index: 12;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: min(35em, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+  border: 1px solid var(--text);
+  padding: 12px 14px;
+  color: white;
+  background: var(--text);
+  box-shadow: 0 2px 8px #0002;
+}
+.riverTip.light {
+  background: white;
+  border-color: var(--line);
+  color: var(--text);
+}
+.riverTip strong,
+.riverYearBreakdown caption {
+  font-weight: 600;
+}
+.riverRoleTip {
+  display: flex;
+  gap: 12px;
+  color: var(--gray);
+}
+.riverRoleTip span {
+  display: flex;
+  gap: 7px;
+}
+.river table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.river :is(th, td) {
+  text-align: right;
+}
+.river th:first-child {
+  text-align: left;
+}
+.riverYearBreakdown {
+  font-variant-numeric: tabular-nums;
+}
+.riverYearBreakdown caption {
+  text-align: left;
+  padding-bottom: 8px;
+}
+.riverYearBreakdown :is(th, td) {
+  padding: 4px 8px;
+  font-weight: 400;
+}
+.riverYearBreakdown th:first-child {
+  padding-left: 0;
+}
+.riverYearBreakdown thead {
+  color: var(--gray);
+  white-space: nowrap;
+}
+.riverYearBreakdown td {
+  min-width: 3ch;
+}
+.riverCounts {
+  margin: 26px 0 1em;
+  border: 0;
+  padding: 0;
+  color: var(--gray);
+}
+.riverCounts summary {
+  width: fit-content;
+  font: inherit;
+  color: inherit;
+}
+.riverScale {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  margin: 12px 0 8px;
+  font-size: 0.8em;
+}
+.riverScale i {
+  width: 96px;
+  height: 10px;
+  background: linear-gradient(to right, white, color-mix(in srgb, var(--accent) 45%, white));
+}
+.riverCounts :is(th, td) {
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.riverCounts td {
+  background: color-mix(in srgb, var(--accent) calc(45% * var(--intensity)), white);
+}
+.riverCounts .hasCount {
+  color: var(--text);
+}
+/* Pin the category and author together when the year columns need scrolling. */
+@media (max-width: 1120px) {
+  .riverTable th:first-child,
+  .riverTable th.riverRole {
+    position: sticky;
+    left: 0;
+    background: white;
+    min-width: var(--axis);
+    max-width: var(--axis);
+    white-space: normal;
+  }
+  .riverTable th.riverRole {
+    left: var(--axis);
+  }
+  .riverTable th[colspan='2'] {
+    max-width: calc(2 * var(--axis));
+  }
+}
+.riverFoot {
+  display: block;
+  margin-top: 0.75rem;
+}
+.riverMissing {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0 0;
+}
+.riverMissing .spread {
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.riverMissing .spread > div {
+  flex: 1;
+}
+.riverEmpty {
+  margin-bottom: 0;
+}
+.riverEmpty p {
+  margin-bottom: 0.3rem;
+}
+@media (max-width: 720px) {
+  .river {
+    --chart-size: 14px;
+    --axis: 5.4em;
+  }
+  .riverIntro {
+    margin-top: 0.75rem;
+  }
+  .riverFrame {
+    padding: 0.65em;
+  }
+  .riverAxis {
+    padding-right: 0.5em;
+  }
+  .riverMedia,
+  .riverSymbols {
+    gap: 0.4em 0.85em;
+  }
+  .riverKey {
+    width: 1em;
+  }
+  .riverFiscal {
+    font-size: 0.9em;
+  }
+  .riverCounts :is(th, td) {
+    padding: 6px 8px;
+  }
+  .riverTable:lang(en) {
+    --axis: 7.6em;
+    font-size: 13px;
+    hyphens: auto;
+  }
+}
+@media (max-width: 480px), (max-height: 540px) {
+  .riverTip.light {
+    font-size: 13px;
+    line-height: 1.35;
+    padding: 8px 10px;
+  }
+  .riverYearBreakdown :is(th, td) {
+    padding: 2px 4px;
+  }
+}
+@media (max-height: 360px) {
+  .riverYearBreakdown {
+    line-height: 1.25;
+  }
+  .riverYearBreakdown :is(th, td) {
+    padding-block: 1px;
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "@yaml2rmap/web",
+  "private": true,
+  "type": "module"
+}
